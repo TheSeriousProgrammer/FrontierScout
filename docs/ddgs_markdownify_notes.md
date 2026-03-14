@@ -8,7 +8,7 @@ This project uses these APIs in `src/autopareto/tools.py`.
 - Entry point: `from ddgs import DDGS`
 - We use `DDGS().text(...)` with:
   - `query`
-  - `backend` in `{google, duckduckgo, bing}`
+  - `backend` in `{duckduckgo, bing}`
   - `max_results`
 - Returned fields commonly include `title`, `href`, `body`.
 

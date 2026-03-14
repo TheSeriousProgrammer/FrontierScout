@@ -76,7 +76,6 @@ class SummarizerOutput(BaseModel):
     generation_summary: str
     lessons: list[str]
     avoid_next: list[str]
-    promising_next: list[str]
     hypotheses: list[str]
 
 
@@ -106,7 +105,6 @@ class StudySettings(BaseModel):
     max_fix_retries: int = 1
 
     experiments_recent_entries: int = 8
-    rolling_lessons_max_lines: int = 40
     verbose: bool = False
 
     research_model: str

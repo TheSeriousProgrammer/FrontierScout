@@ -7,8 +7,7 @@ import time
 from typing import Any, Callable, cast
 
 from litellm import completion
-
-from autopareto.models import SummarizerOutput
+import traceback
 from autopareto.tools import SearchBackend, web_search, webfetch
 
 
@@ -26,21 +25,37 @@ def _is_rate_limit_error(exc: Exception) -> bool:
     return "429" in message or "rate limit" in message
 
 
+def _is_transient_resolution_error(exc: Exception) -> bool:
+    message = str(exc).lower()
+    return "temporary failure in name resolution" in message
+
+
 def _completion_with_backoff(max_attempts: int = 6, **kwargs: Any) -> Any:
     delay_seconds = 1.0
     for attempt in range(1, max_attempts + 1):
         try:
             return completion(**kwargs)
         except Exception as exc:
-            if not _is_rate_limit_error(exc) or attempt >= max_attempts:
+            is_retryable = _is_rate_limit_error(exc) or _is_transient_resolution_error(
+                exc
+            )
+            if not is_retryable or attempt >= max_attempts:
                 raise
             sleep_seconds = delay_seconds + random.uniform(0.0, 0.25)
-            logger.warning(
-                "Rate limit (429) from LLM provider; retrying in %.2fs (attempt %s/%s)",
-                sleep_seconds,
-                attempt,
-                max_attempts,
-            )
+            if _is_rate_limit_error(exc):
+                logger.warning(
+                    "Rate limit (429) from LLM provider; retrying in %.2fs (attempt %s/%s)",
+                    sleep_seconds,
+                    attempt,
+                    max_attempts,
+                )
+            else:
+                logger.warning(
+                    "Transient DNS resolution failure; retrying in %.2fs (attempt %s/%s)",
+                    sleep_seconds,
+                    attempt,
+                    max_attempts,
+                )
             time.sleep(sleep_seconds)
             delay_seconds = min(delay_seconds * 2.0, 30.0)
 
@@ -99,7 +114,7 @@ class ResearchLLM:
                             "query": {"type": "string"},
                             "backend": {
                                 "type": "string",
-                                "enum": ["duckduckgo", "google", "bing"],
+                                "enum": ["bing", "duckduckgo"],
                             },
                             "max_results": {
                                 "type": "integer",
@@ -169,6 +184,7 @@ class ResearchLLM:
                         if trace:
                             trace(error_text)
                         print(f"[tool-error] {error_text}")
+                        print(traceback.format_exc())
                         result_text = json.dumps(
                             {
                                 "error": error_text,
@@ -199,9 +215,9 @@ class ResearchLLM:
             query = str(args.get("query", "")).strip()
             if not query:
                 raise ValueError("Missing required argument: query")
-            backend_raw = str(args.get("backend", "duckduckgo")).strip().lower()
-            if backend_raw not in ("duckduckgo", "google", "bing"):
-                backend_raw = "duckduckgo"
+            backend_raw = str(args.get("backend", "bing")).strip().lower()
+            if backend_raw not in ("bing", "duckduckgo"):
+                backend_raw = "bing"
             max_results = int(args.get("max_results", 5))
             max_results = max(1, min(10, max_results))
             results = web_search(
@@ -240,26 +256,17 @@ class SummarizerLLM:
         self.api_base = api_base
         self.api_key = api_key
 
-    def summarize_generation(self, prompt: str) -> SummarizerOutput:
-        summary, _ = self.summarize_generation_with_raw(prompt)
-        return summary
+    def summarize_generation(self, prompt: str) -> str:
+        return self.summarize_generation_with_raw(prompt)
 
-    def summarize_generation_with_raw(
-        self, prompt: str
-    ) -> tuple[SummarizerOutput, str]:
-        schema_text = (
-            "Return strict JSON object with keys: generation_summary, lessons, avoid_next, "
-            "promising_next, hypotheses."
-        )
+    def summarize_generation_with_raw(self, prompt: str) -> str:
         resp: Any = _completion_with_backoff(
             model=self.model,
             messages=[
-                {"role": "system", "content": schema_text},
                 {"role": "user", "content": prompt},
             ],
-            response_format={"type": "json_object"},
             api_base=self.api_base,
             api_key=self.api_key,
         )
         raw = str(cast(Any, resp).choices[0].message.content or "{}")
-        return SummarizerOutput.model_validate(json.loads(raw)), raw
+        return raw

@@ -9,16 +9,19 @@ from markdownify import markdownify
 from autopareto.models import SearchResult
 
 
-SearchBackend: TypeAlias = Literal["google", "duckduckgo", "bing"]
+SearchBackend: TypeAlias = Literal["duckduckgo", "bing"]
 
 
 def web_search(
     query: str,
-    backend: SearchBackend = "duckduckgo",
+    backend: SearchBackend = "bing",
     max_results: int = 5,
 ) -> list[SearchResult]:
+    if backend not in ("bing", "duckduckgo"):
+        backend = "bing"
     with DDGS(timeout=10) as client:
         rows = client.text(query=query, backend=backend, max_results=max_results)
+
     out: list[SearchResult] = []
     for row in rows:
         out.append(

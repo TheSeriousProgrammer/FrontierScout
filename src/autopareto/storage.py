@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from autopareto.models import SummarizerOutput, TrialRecord
+from autopareto.models import TrialRecord
 from autopareto.utils import (
     split_experiments_sections,
     utc_now_iso,
@@ -21,6 +21,7 @@ class FileStorage:
         self.trials_dir = self.run_dir / "trials"
         self.meta_dir = self.run_dir / "meta"
         self.llm_io_dir = self.run_dir / "llm_io"
+        self.pareto_frontier_path = self.run_dir / "pareto_frontier.json"
         self.experiments_path = self.run_dir / "experiments.md"
         self.rolling_lessons_path = self.meta_dir / "rolling_lessons.md"
         self.counter_path = self.meta_dir / "candidate_counter.json"
@@ -125,17 +126,11 @@ class FileStorage:
         output.extend(recent or ["(none)"])
         return "\n\n".join(output)
 
-    def update_rolling_lessons(self, summary: SummarizerOutput, max_lines: int) -> None:
+    def update_rolling_lessons(self, summary: str, generation: int) -> None:
         current = self.rolling_lessons_path.read_text(encoding="utf-8").strip()
         lines = current.splitlines() if current else []
-        lines.append(f"[{utc_now_iso()}] {summary.generation_summary}")
-        for lesson in summary.lessons:
-            lines.append(f"- lesson: {lesson}")
-        for avoid in summary.avoid_next:
-            lines.append(f"- avoid: {avoid}")
-        for promising in summary.promising_next:
-            lines.append(f"- promising: {promising}")
-        lines = lines[-max_lines:]
+        lines.append(f"[{utc_now_iso()}] Generation:{generation}")
+        lines.extend(summary.splitlines())
         self.rolling_lessons_path.write_text(
             "\n".join(lines).strip() + "\n", encoding="utf-8"
         )
@@ -164,3 +159,25 @@ class FileStorage:
         ]
         path.write_text("\n".join(content), encoding="utf-8")
         return path
+
+    def save_pareto_frontier(self, trials: list[TrialRecord]) -> Path:
+        payload = {
+            "updated_at": utc_now_iso(),
+            "count": len(trials),
+            "candidates": [
+                {
+                    "trial_id": t.trial_id,
+                    "candidate_name": t.candidate_name,
+                    "candidate_file": t.candidate_file,
+                    "generation": t.generation,
+                    "score": t.score,
+                    "metric_values": t.metric_values,
+                    "status": t.status.value,
+                }
+                for t in trials
+            ],
+        }
+        self.pareto_frontier_path.write_text(
+            json.dumps(payload, indent=2) + "\n", encoding="utf-8"
+        )
+        return self.pareto_frontier_path

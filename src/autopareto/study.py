@@ -71,6 +71,10 @@ class AutoParetoStudy:
             else:
                 self._v(f"Generation {generation} finished; no successful trials yet")
             self._print_updated_pareto_frontier(generation, best)
+
+        final_frontier = self.best_trials(history)
+        self.storage.save_pareto_frontier(final_frontier)
+        self._v(f"Saved pareto_frontier.json with {len(final_frontier)} candidate(s)")
         return history
 
     def best_trials(
@@ -283,21 +287,15 @@ class AutoParetoStudy:
             metrics=self.settings.metrics,
             pareto_frontier=self._render_frontier(frontier),
         )
-        summary, raw_summary_text = self.summarizer_llm.summarize_generation_with_raw(
-            prompt
-        )
+        summary = self.summarizer_llm.summarize_generation_with_raw(prompt)
         self.storage.save_generation_llm_io(
             generation=generation,
             llm_name="summarizer",
             input_prompt=prompt,
-            output_text=raw_summary_text,
+            output_text=summary,
         )
-        self.storage.update_rolling_lessons(
-            summary, self.settings.rolling_lessons_max_lines
-        )
-        self._v(
-            f"Rolling lessons updated: lessons={len(summary.lessons)} promising={len(summary.promising_next)}"
-        )
+        self.storage.update_rolling_lessons(summary, generation)
+        self._v(f"Rolling lessons updated")
 
     def _select_parents(
         self, history: list[TrialRecord], generation: int
