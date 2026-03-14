@@ -1,0 +1,26 @@
+
+Generation: {{ generation }}
+
+Input trials: {{ parent_str }}
+
+For the above input model code, research llm proposed the following variations in hopes for optimizing it for the metrics and gave the following variations
+
+Outcomes: {{ outcome_str }}
+
+Metrics:
+{% for metric in metrics %}
+- {{ metric.metric_name }} ({{ metric.metric_direction.value }}): {{ metric.metric_description }}
+{% endfor %}
+
+If seed is present in Input Trials, while making the promising_next make it your absolute importance to defeat the seed in all metrics
+
+Pareto frontier in this generation:
+{{ pareto_frontier }}
+
+
+Return strict JSON object only with keys:
+- generation_summary: string
+- lessons: string[]
+- avoid_next: string[]
+- promising_next: string[]
+- hypotheses: string[]
