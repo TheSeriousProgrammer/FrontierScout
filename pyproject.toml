@@ -2,6 +2,7 @@
 name = "frontierscout"
 version = "0.1.0"
 description = "Optuna-like evolutionary ML research loop with LLM-guided candidate generation"
+license = { text = "AGPL-3.0-only" }
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

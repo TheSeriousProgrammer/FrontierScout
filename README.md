@@ -1,15 +1,16 @@
 # FrontierScout
 
-FrontierScout is an Optuna-like orchestration library for iterative ML research where an LLM proposes candidate model/loss code and your Python `evaluate()` function scores each candidate. It manages generations, retries, and Pareto-frontier tracking so you can run multi-metric experiments without writing the loop yourself.
+FrontierScout is an Optuna-like orchestration library for iterative Network Architecture ML research where an Research Agent proposes candidate model/loss code and your Python `evaluate()` function scores each candidate. It manages generations, retries, and Pareto-frontier tracking so you can run multi-metric experiments without writing the loop yourself.
 
 ## How the researcher works
 
-FrontierScout uses a researcher agent to propose new candidate files. The agent:
+FrontierScout uses a researcher agent to propose new candidate files. In each generation run the agent does the following:
 
 - Reads the study prompt (metrics, parent snippets, and rolling lessons).
 - Optionally calls `web_search` and `webfetch` to explore external ideas and docs.
-- Returns code-only multiple code only candidate files for evaluation.
-- Updates the rolling lessons so that the next generation (iteration of research) can build on top of it
+- Returns multiple code-only candidate files for evaluation (each one exploring different model ideas ) .
+- User provided evaluation code is run against the candidates to compute the metrics and to update the pareto frontier.
+- Updates the rolling lessons so that the next generation (iteration of research) can build on top of it and avoid the mistakes it realized
 
 Web tools are optional; install them only if you want live research:
 
@@ -92,3 +93,10 @@ print([t.candidate_name for t in frontier])
 - Better agent harness (richer tool orchestration and traceability).
 - Multi-level Pareto frontier tracking for fast proxy evals vs. full evals.
 - Multi-agent research (dedicated agents per exploration dimension).
+- Better documentation
+- Soon will publish the same as a pypi repo !! (Requires a bit more testing)
+## License
+
+AGPL-3.0-only. See `LICENSE`.
+
+The project was architected and debugged by me, but to be fair it was 99% written by OpenCode Harness with GPT 5.3 and 5.2 Codex (if i had coded this myself it would have required 4-5 days, but with codex it took only 2 days)
