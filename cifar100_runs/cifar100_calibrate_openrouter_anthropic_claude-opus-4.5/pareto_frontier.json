@@ -1,0 +1,102 @@
+{
+  "updated_at": "2026-03-16T03:50:43+00:00",
+  "count": 8,
+  "candidates": [
+    {
+      "trial_id": "g003_t004_train_000019",
+      "candidate_name": "train_000019",
+      "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openrouter_anthropic_claude-opus-4.5/candidates/train_000019.py",
+      "generation": 3,
+      "score": 0.1411,
+      "metric_values": {
+        "accuracy": 0.1411,
+        "cpu_inference_ms": 0.022463003904960033
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g004_t002_train_000022",
+      "candidate_name": "train_000022",
+      "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openrouter_anthropic_claude-opus-4.5/candidates/train_000022.py",
+      "generation": 4,
+      "score": 0.0922,
+      "metric_values": {
+        "accuracy": 0.0922,
+        "cpu_inference_ms": 0.007223261718536378
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g005_t005_train_000030",
+      "candidate_name": "train_000030",
+      "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openrouter_anthropic_claude-opus-4.5/candidates/train_000030.py",
+      "generation": 5,
+      "score": 0.3025,
+      "metric_values": {
+        "accuracy": 0.3025,
+        "cpu_inference_ms": 0.05458252734413804
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g006_t002_train_000032",
+      "candidate_name": "train_000032",
+      "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openrouter_anthropic_claude-opus-4.5/candidates/train_000032.py",
+      "generation": 6,
+      "score": 0.292,
+      "metric_values": {
+        "accuracy": 0.292,
+        "cpu_inference_ms": 0.04964782812422186
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g006_t003_train_000033",
+      "candidate_name": "train_000033",
+      "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openrouter_anthropic_claude-opus-4.5/candidates/train_000033.py",
+      "generation": 6,
+      "score": 0.2704,
+      "metric_values": {
+        "accuracy": 0.2704,
+        "cpu_inference_ms": 0.0375535585916964
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g006_t005_train_000035",
+      "candidate_name": "train_000035",
+      "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openrouter_anthropic_claude-opus-4.5/candidates/train_000035.py",
+      "generation": 6,
+      "score": 0.2849,
+      "metric_values": {
+        "accuracy": 0.2849,
+        "cpu_inference_ms": 0.04631850781322555
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g007_t002_train_000037",
+      "candidate_name": "train_000037",
+      "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openrouter_anthropic_claude-opus-4.5/candidates/train_000037.py",
+      "generation": 7,
+      "score": 0.2825,
+      "metric_values": {
+        "accuracy": 0.2825,
+        "cpu_inference_ms": 0.042572839841881205
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g007_t005_train_000040",
+      "candidate_name": "train_000040",
+      "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openrouter_anthropic_claude-opus-4.5/candidates/train_000040.py",
+      "generation": 7,
+      "score": 0.2701,
+      "metric_values": {
+        "accuracy": 0.2701,
+        "cpu_inference_ms": 0.02985735937599543
+      },
+      "status": "success"
+    }
+  ]
+}

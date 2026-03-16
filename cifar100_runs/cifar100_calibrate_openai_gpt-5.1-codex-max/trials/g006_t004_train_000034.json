@@ -1,0 +1,21 @@
+{
+  "trial_id": "g006_t004_train_000034",
+  "generation": 6,
+  "candidate_name": "train_000034",
+  "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openai_gpt-5.1-codex-max/candidates/train_000034.py",
+  "parent_names": [
+    "train_000021",
+    "train_000003",
+    "train_000027"
+  ],
+  "status": "success",
+  "score": 0.246,
+  "metric_values": {
+    "accuracy": 0.246,
+    "cpu_inference_ms": 0.05400001171906865
+  },
+  "error_summary": null,
+  "retries": 0,
+  "created_at": "2026-03-16T03:02:40+00:00",
+  "completed_at": "2026-03-16T03:02:43+00:00"
+}

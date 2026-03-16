@@ -1,0 +1,126 @@
+{
+  "updated_at": "2026-03-16T02:09:00+00:00",
+  "count": 10,
+  "candidates": [
+    {
+      "trial_id": "g000_t001_train_000001",
+      "candidate_name": "train_000001",
+      "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openai_gpt-5.3-codex/candidates/train_000001.py",
+      "generation": 0,
+      "score": 0.1083,
+      "metric_values": {
+        "accuracy": 0.1083,
+        "cpu_inference_ms": 0.014766011718680971
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g002_t005_train_000015",
+      "candidate_name": "train_000015",
+      "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openai_gpt-5.3-codex/candidates/train_000015.py",
+      "generation": 2,
+      "score": 0.2078,
+      "metric_values": {
+        "accuracy": 0.2078,
+        "cpu_inference_ms": 0.05218197265621782
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g003_t002_train_000017",
+      "candidate_name": "train_000017",
+      "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openai_gpt-5.3-codex/candidates/train_000017.py",
+      "generation": 3,
+      "score": 0.1888,
+      "metric_values": {
+        "accuracy": 0.1888,
+        "cpu_inference_ms": 0.04146383593717218
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g004_t001_train_000021",
+      "candidate_name": "train_000021",
+      "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openai_gpt-5.3-codex/candidates/train_000021.py",
+      "generation": 4,
+      "score": 0.263,
+      "metric_values": {
+        "accuracy": 0.263,
+        "cpu_inference_ms": 0.08807841796887317
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g004_t005_train_000025",
+      "candidate_name": "train_000025",
+      "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openai_gpt-5.3-codex/candidates/train_000025.py",
+      "generation": 4,
+      "score": 0.2732,
+      "metric_values": {
+        "accuracy": 0.2732,
+        "cpu_inference_ms": 0.09872993750015269
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g005_t003_train_000028",
+      "candidate_name": "train_000028",
+      "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openai_gpt-5.3-codex/candidates/train_000028.py",
+      "generation": 5,
+      "score": 0.2228,
+      "metric_values": {
+        "accuracy": 0.2228,
+        "cpu_inference_ms": 0.065371843749773
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g006_t002_train_000032",
+      "candidate_name": "train_000032",
+      "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openai_gpt-5.3-codex/candidates/train_000032.py",
+      "generation": 6,
+      "score": 0.2584,
+      "metric_values": {
+        "accuracy": 0.2584,
+        "cpu_inference_ms": 0.06937369531279103
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g006_t003_train_000033",
+      "candidate_name": "train_000033",
+      "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openai_gpt-5.3-codex/candidates/train_000033.py",
+      "generation": 6,
+      "score": 0.2831,
+      "metric_values": {
+        "accuracy": 0.2831,
+        "cpu_inference_ms": 0.11196448828165728
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g006_t005_train_000035",
+      "candidate_name": "train_000035",
+      "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openai_gpt-5.3-codex/candidates/train_000035.py",
+      "generation": 6,
+      "score": 0.218,
+      "metric_values": {
+        "accuracy": 0.218,
+        "cpu_inference_ms": 0.06212335937583191
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g007_t003_train_000038",
+      "candidate_name": "train_000038",
+      "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openai_gpt-5.3-codex/candidates/train_000038.py",
+      "generation": 7,
+      "score": 0.2155,
+      "metric_values": {
+        "accuracy": 0.2155,
+        "cpu_inference_ms": 0.06084071093681587
+      },
+      "status": "success"
+    }
+  ]
+}

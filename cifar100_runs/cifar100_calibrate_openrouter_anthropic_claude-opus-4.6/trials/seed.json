@@ -1,0 +1,17 @@
+{
+  "trial_id": "seed",
+  "generation": -1,
+  "candidate_name": "seed",
+  "candidate_file": "/home/captain-america/Programming/GenerativeFrontierScoutResearch/runs/cifar100_calibrate_openrouter_anthropic_claude-opus-4.6/candidates/seed.py",
+  "parent_names": [],
+  "status": "success",
+  "score": 0.121,
+  "metric_values": {
+    "accuracy": 0.121,
+    "cpu_inference_ms": 0.05058023828041769
+  },
+  "error_summary": null,
+  "retries": 0,
+  "created_at": "2026-03-16T03:50:43+00:00",
+  "completed_at": "2026-03-16T03:50:46+00:00"
+}

@@ -1,6 +1,6 @@
 # ddgs and markdownify notes
 
-This project uses these APIs in `src/autopareto/tools.py`.
+This project uses these APIs in `src/frontierscout/tools.py`.
 
 ## ddgs
 

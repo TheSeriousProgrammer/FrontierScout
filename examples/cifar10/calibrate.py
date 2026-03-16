@@ -13,7 +13,7 @@ from dotenv import load_dotenv
 from torch.utils.data import DataLoader, Subset
 from torchvision import datasets, transforms
 
-from autopareto import AutoParetoStudy, MetricDirection, MetricSpec, StudySettings
+from frontierscout import FrontierScoutStudy, MetricDirection, MetricSpec, StudySettings
 
 
 BENCHMARK_MODELS = [
@@ -133,7 +133,7 @@ def quick_evaluate_fn(candidate_path: Path) -> dict[str, float]:
 
 def make_study(
     model_name: str, generations: int, repeat_eval: int, full_eval: bool, verbose: bool
-) -> AutoParetoStudy:
+) -> FrontierScoutStudy:
     evaluator = evaluate_fn if full_eval else quick_evaluate_fn
     settings = StudySettings(
         study_name=f"cifar10_calibrate_{model_name.replace('/', '_')}",
@@ -158,18 +158,16 @@ def make_study(
         parent_temperature=0.1,
         repeat_eval=repeat_eval,
         max_fix_retries=1,
-        experiments_recent_entries=8,
         verbose=verbose,
         research_model=model_name,
-        summarizer_model=model_name,
         llm_base_url=os.getenv("LLM_BASE_URL", "https://openrouter.ai/api/v1"),
         llm_api_key=os.getenv("LLM_API_KEY"),
     )
-    return AutoParetoStudy(settings)
+    return FrontierScoutStudy(settings)
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="CIFAR-10 AutoPareto example")
+    parser = argparse.ArgumentParser(description="CIFAR-10 FrontierScout example")
     parser.add_argument(
         "--benchmark", action="store_true", help="Run all benchmark models"
     )
@@ -187,7 +185,7 @@ def main() -> None:
     models = (
         BENCHMARK_MODELS
         if args.benchmark
-        else [args.model or os.getenv("AUTOPARETO_MODEL", "openai/gpt-5.3-codex")]
+        else [args.model or os.getenv("FRONTIERSCOUT_MODEL", "openai/gpt-5.3-codex")]
     )
 
     for model_name in models:

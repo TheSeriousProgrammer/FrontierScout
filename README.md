@@ -1,94 +1,94 @@
-# AutoPareto
+# FrontierScout
 
-AutoPareto is an Optuna-like orchestration library for iterative ML research where an LLM proposes candidate model/loss files and a user-provided Python `evaluate()` function scores each candidate.
+FrontierScout is an Optuna-like orchestration library for iterative ML research where an LLM proposes candidate model/loss code and your Python `evaluate()` function scores each candidate. It manages generations, retries, and Pareto-frontier tracking so you can run multi-metric experiments without writing the loop yourself.
 
-This project was 99% written with the OpenCode harness using the GPT-5.3 Codex model.
+## How the researcher works
 
-## Install (uv)
+FrontierScout uses a researcher agent to propose new candidate files. The agent:
+
+- Reads the study prompt (metrics, parent snippets, and rolling lessons).
+- Optionally calls `web_search` and `webfetch` to explore external ideas and docs.
+- Returns code-only multiple code only candidate files for evaluation.
+- Updates the rolling lessons so that the next generation (iteration of research) can build on top of it
+
+Web tools are optional; install them only if you want live research:
+
+```bash
+uv sync --extra web
+```
+
+## Install
 
 ```bash
 uv sync
 ```
 
-For CIFAR-10 example dependencies:
+For example dependencies (datasets + torch stack):
 
 ```bash
 uv sync --extra examples
 ```
 
-## Key behavior
+## Minimal example
 
-- Study artifacts are stored under `runs/<study_name>/`
-- Candidate code is saved as Python files (for example `train_000123.py`)
-- Trial metadata is stored in JSON without embedding source code
-- Candidate files only define model/loss; training hyperparameters live inside your `evaluate()` implementation
-- `experiments.md` is append-only and used as rolling memory
-- Optional web tools:
-  - `web_search` via `ddgs` (`bing` or `duckduckgo` backend)
-  - `webfetch` via `requests` + `markdownify`
-- Research generation uses an agentic tool-calling loop and can browse docs when needed
-- Prompt templates are isolated Jinja files under `src/autopareto/prompts/`
+```python
+from pathlib import Path
 
-## Quick start
+from frontierscout import FrontierScoutStudy, MetricDirection, MetricSpec, StudySettings
 
-```bash
-uv run python examples/cifar10/calibrate.py
+
+def evaluate(candidate_path: Path) -> dict[str, float]:
+    # Load and evaluate the candidate model/loss from candidate_path.
+    # Return a dict of metrics by name.
+    return {
+        "accuracy": 0.75,
+        "latency_ms": 12.3,
+    }
+
+
+settings = StudySettings(
+    study_name="demo_frontierscout",
+    seed_file="examples/cifar10/model_loss.py",
+    evaluate_fn=evaluate,
+    metrics=[
+        MetricSpec(
+            metric_name="accuracy",
+            metric_description="Validation accuracy",
+            metric_direction=MetricDirection.maximize,
+        ),
+        MetricSpec(
+            metric_name="latency_ms",
+            metric_description="Inference latency (ms)",
+            metric_direction=MetricDirection.minimize,
+        ),
+    ],
+    generations=2,
+    candidates_per_generation=3,
+    parent_pool_size=4,
+    parent_sample_size=2,
+    parent_temperature=0.5,
+    repeat_eval=1,
+    max_fix_retries=1,
+    verbose=True,
+    research_model="openai/gpt-5.3-codex",
+    llm_base_url="https://openrouter.ai/api/v1",
+    llm_api_key=None,
+)
+
+study = FrontierScoutStudy(settings)
+trials = study.optimize()
+frontier = study.best_trials(trials)
+print([t.candidate_name for t in frontier])
 ```
 
-Set LLM credentials via `.env` or env vars:
+## Notes
 
-```bash
-export LLM_API_KEY="<your-key>"
-export LLM_BASE_URL="https://openrouter.ai/api/v1"
-export AUTOPARETO_MODEL="openai/gpt-5.3-codex"
-```
+- Study artifacts are stored under `runs/<study_name>/`.
+- Rolling memory is stored in `runs/<study_name>/meta/rolling_lessons.md`.
+- Prompt templates live in `src/frontierscout/prompts/`.
 
-## CIFAR examples
+## Scope for improvement
 
-- CIFAR-10 single model run:
-
-```bash
-uv run python examples/cifar10/calibrate.py --model openai/gpt-5.3-codex
-```
-
-- CIFAR-10 benchmark mode (all configured models, 5 generations, repeat_eval=3 by default):
-
-```bash
-uv run python examples/cifar10/calibrate.py --benchmark
-```
-
-- CIFAR-100 single model run:
-
-```bash
-uv run python examples/cifar100/calibrate.py --model openai/gpt-5.3-codex
-```
-
-- CIFAR-100 benchmark mode:
-
-```bash
-uv run python examples/cifar100/calibrate.py --benchmark
-```
-
-Seed files:
-
-- `examples/cifar10/model_loss.py`
-- `examples/cifar100/model_loss.py`
-
-## TinyStories text-generation example
-
-This example uses `roneneldan/TinyStories-33M` with a Llama-style sub-10M causal LM seed and optimizes a two-metric objective:
-
-- `next_token_loss` (minimize)
-- `cpu_tokens_per_sec` (maximize)
-
-Run single model:
-
-```bash
-uv run python examples/tinystories/calibrate.py --model openai/gpt-5.3-codex
-```
-
-Run benchmark mode:
-
-```bash
-uv run python examples/tinystories/calibrate.py --benchmark
-```
+- Better agent harness (richer tool orchestration and traceability).
+- Multi-level Pareto frontier tracking for fast proxy evals vs. full evals.
+- Multi-agent research (dedicated agents per exploration dimension).
