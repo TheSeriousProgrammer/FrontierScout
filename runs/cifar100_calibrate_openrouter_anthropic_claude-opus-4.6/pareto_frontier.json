@@ -1,0 +1,78 @@
+{
+  "updated_at": "2026-03-16T04:09:30+00:00",
+  "count": 6,
+  "candidates": [
+    {
+      "trial_id": "g003_t003_train_000018",
+      "candidate_name": "train_000018",
+      "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openrouter_anthropic_claude-opus-4.6/candidates/train_000018.py",
+      "generation": 3,
+      "score": 0.335,
+      "metric_values": {
+        "accuracy": 0.335,
+        "cpu_inference_ms": 0.11974022265448525
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g004_t001_train_000021",
+      "candidate_name": "train_000021",
+      "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openrouter_anthropic_claude-opus-4.6/candidates/train_000021.py",
+      "generation": 4,
+      "score": 0.3493,
+      "metric_values": {
+        "accuracy": 0.3493,
+        "cpu_inference_ms": 0.13663566015509332
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g004_t003_train_000023",
+      "candidate_name": "train_000023",
+      "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openrouter_anthropic_claude-opus-4.6/candidates/train_000023.py",
+      "generation": 4,
+      "score": 0.3387,
+      "metric_values": {
+        "accuracy": 0.3387,
+        "cpu_inference_ms": 0.13455978515253264
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g004_t004_train_000024",
+      "candidate_name": "train_000024",
+      "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openrouter_anthropic_claude-opus-4.6/candidates/train_000024.py",
+      "generation": 4,
+      "score": 0.277,
+      "metric_values": {
+        "accuracy": 0.277,
+        "cpu_inference_ms": 0.049141457033385905
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g006_t002_train_000032",
+      "candidate_name": "train_000032",
+      "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openrouter_anthropic_claude-opus-4.6/candidates/train_000032.py",
+      "generation": 6,
+      "score": 0.3189,
+      "metric_values": {
+        "accuracy": 0.3189,
+        "cpu_inference_ms": 0.05432230077673239
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g006_t005_train_000035",
+      "candidate_name": "train_000035",
+      "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openrouter_anthropic_claude-opus-4.6/candidates/train_000035.py",
+      "generation": 6,
+      "score": 0.3318,
+      "metric_values": {
+        "accuracy": 0.3318,
+        "cpu_inference_ms": 0.08941314062127503
+      },
+      "status": "success"
+    }
+  ]
+}

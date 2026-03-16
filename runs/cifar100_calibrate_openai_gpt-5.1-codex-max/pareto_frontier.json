@@ -1,0 +1,114 @@
+{
+  "updated_at": "2026-03-16T03:03:58+00:00",
+  "count": 9,
+  "candidates": [
+    {
+      "trial_id": "g000_t003_train_000003",
+      "candidate_name": "train_000003",
+      "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openai_gpt-5.1-codex-max/candidates/train_000003.py",
+      "generation": 0,
+      "score": 0.2646,
+      "metric_values": {
+        "accuracy": 0.2646,
+        "cpu_inference_ms": 0.3933361015597825
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g002_t002_train_000012",
+      "candidate_name": "train_000012",
+      "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openai_gpt-5.1-codex-max/candidates/train_000012.py",
+      "generation": 2,
+      "score": 0.1952,
+      "metric_values": {
+        "accuracy": 0.1952,
+        "cpu_inference_ms": 0.03877413671560248
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g002_t004_train_000014",
+      "candidate_name": "train_000014",
+      "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openai_gpt-5.1-codex-max/candidates/train_000014.py",
+      "generation": 2,
+      "score": 0.2205,
+      "metric_values": {
+        "accuracy": 0.2205,
+        "cpu_inference_ms": 0.04440656640625207
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g003_t003_train_000018",
+      "candidate_name": "train_000018",
+      "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openai_gpt-5.1-codex-max/candidates/train_000018.py",
+      "generation": 3,
+      "score": 0.2415,
+      "metric_values": {
+        "accuracy": 0.2415,
+        "cpu_inference_ms": 0.04856231250016663
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g004_t004_train_000024",
+      "candidate_name": "train_000024",
+      "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openai_gpt-5.1-codex-max/candidates/train_000024.py",
+      "generation": 4,
+      "score": 0.1931,
+      "metric_values": {
+        "accuracy": 0.1931,
+        "cpu_inference_ms": 0.017777167968802132
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g005_t002_train_000027",
+      "candidate_name": "train_000027",
+      "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openai_gpt-5.1-codex-max/candidates/train_000027.py",
+      "generation": 5,
+      "score": 0.2378,
+      "metric_values": {
+        "accuracy": 0.2378,
+        "cpu_inference_ms": 0.04769289843764568
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g006_t004_train_000034",
+      "candidate_name": "train_000034",
+      "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openai_gpt-5.1-codex-max/candidates/train_000034.py",
+      "generation": 6,
+      "score": 0.246,
+      "metric_values": {
+        "accuracy": 0.246,
+        "cpu_inference_ms": 0.05400001171906865
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g007_t002_train_000037",
+      "candidate_name": "train_000037",
+      "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openai_gpt-5.1-codex-max/candidates/train_000037.py",
+      "generation": 7,
+      "score": 0.2582,
+      "metric_values": {
+        "accuracy": 0.2582,
+        "cpu_inference_ms": 0.05417001171892366
+      },
+      "status": "success"
+    },
+    {
+      "trial_id": "g007_t004_train_000039",
+      "candidate_name": "train_000039",
+      "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openai_gpt-5.1-codex-max/candidates/train_000039.py",
+      "generation": 7,
+      "score": 0.2628,
+      "metric_values": {
+        "accuracy": 0.2628,
+        "cpu_inference_ms": 0.060918496096462604
+      },
+      "status": "success"
+    }
+  ]
+}

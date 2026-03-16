@@ -1,0 +1,16 @@
+{
+  "trial_id": "g000_t003_train_000003",
+  "generation": 0,
+  "candidate_name": "train_000003",
+  "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openrouter_z-ai_glm-5/candidates/train_000003.retry01.py",
+  "parent_names": [
+    "seed"
+  ],
+  "status": "failed",
+  "score": null,
+  "metric_values": null,
+  "error_summary": "Given groups=1, weight of size [16, 32, 1, 1], expected input[128, 16, 32, 32] to have 32 channels, but got 16 channels instead",
+  "retries": 1,
+  "created_at": "2026-03-16T02:16:45+00:00",
+  "completed_at": "2026-03-16T02:18:11+00:00"
+}

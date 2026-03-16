@@ -18,14 +18,15 @@ from autopareto import AutoParetoStudy, MetricDirection, MetricSpec, StudySettin
 
 BENCHMARK_MODELS = [
     "openai/gpt-5.3-codex",
-    "openai/gpt-5.2-codex",
-    "z-ai/glm-5",
-    "moonshotai/kimi-k2-thinking",
-    "google/gemini-3.1-pro-preview",
-    "anthropic/claude-opus-4.5",
-    "anthropic/claude-opus-4.6",
-    "anthropic/claude-sonnet-4.5",
-    "x-ai/grok-code-fast-1",
+    # "openai/gpt-5.2-codex",
+    "openrouter/z-ai/glm-5",
+    "openai/gpt-5.1-codex-max",
+    # "openrouter/moonshotai/kimi-k2-thinking",
+    "openrouter/google/gemini-3.1-pro-preview",
+    "openrouter/anthropic/claude-opus-4.5",
+    "openrouter/anthropic/claude-opus-4.6",
+    # "openrouter/anthropic/claude-sonnet-4.5",
+    "openrouter/x-ai/grok-code-fast-1",
 ]
 
 
@@ -70,7 +71,7 @@ def evaluate(candidate_path: Path, full_eval: bool = False) -> dict[str, float]:
 
     batch_size = 128
     if not full_eval:
-        quick_size = batch_size * 10
+        quick_size = batch_size * 5
         train_set = sample_subset(train_set, quick_size, seed=44)
         test_set = sample_subset(test_set, quick_size, seed=45)
 
@@ -116,6 +117,8 @@ def evaluate(candidate_path: Path, full_eval: bool = False) -> dict[str, float]:
             _ = cpu_model(x)
             total_seconds += time.perf_counter() - start
             total_samples += int(x.size(0))
+            if i == 1:
+                break
     cpu_inference_ms = (
         0.0 if total_samples == 0 else (total_seconds * 1000.0 / total_samples)
     )
@@ -142,7 +145,9 @@ def make_study(
         metrics=[
             MetricSpec(
                 metric_name="accuracy",
-                metric_description="Accuracy on CIFAR-100",
+                metric_description="Accuracy on CIFAR-100 (on a small subset after training on a small subset)"
+                if not full_eval
+                else "Accuracy on CIFAR-100",
                 metric_direction=MetricDirection.maximize,
             ),
             MetricSpec(

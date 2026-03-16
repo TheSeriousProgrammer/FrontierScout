@@ -1,0 +1,19 @@
+{
+  "trial_id": "g000_t004_train_000004",
+  "generation": 0,
+  "candidate_name": "train_000004",
+  "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openrouter_anthropic_claude-opus-4.6/candidates/train_000004.py",
+  "parent_names": [
+    "seed"
+  ],
+  "status": "success",
+  "score": 0.2107,
+  "metric_values": {
+    "accuracy": 0.2107,
+    "cpu_inference_ms": 0.6349530937512782
+  },
+  "error_summary": null,
+  "retries": 0,
+  "created_at": "2026-03-16T03:52:11+00:00",
+  "completed_at": "2026-03-16T03:52:17+00:00"
+}

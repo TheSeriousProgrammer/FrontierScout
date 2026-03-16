@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-from autopareto.llm import ResearchLLM, SummarizerLLM
+from autopareto.llm import ResearcherAgent
 from autopareto.models import MetricDirection, StudySettings, TrialRecord, TrialStatus
 from autopareto.prompting import PromptRenderer
 from autopareto.storage import FileStorage
@@ -23,13 +23,8 @@ class AutoParetoStudy:
         self.storage = FileStorage(self.root_dir, settings.study_name)
         api_key = settings.resolved_llm_api_key()
         api_base = settings.resolved_llm_base_url()
-        self.research_llm = ResearchLLM(
+        self.researcher = ResearcherAgent(
             settings.research_model,
-            api_base=api_base,
-            api_key=api_key,
-        )
-        self.summarizer_llm = SummarizerLLM(
-            settings.summarizer_model,
             api_base=api_base,
             api_key=api_key,
         )
@@ -152,16 +147,46 @@ class AutoParetoStudy:
             memory=memory,
             metrics=self.settings.metrics,
         )
+
         self._v(f"Calling research LLM for generation {generation}")
-        suggestions_text = self.research_llm.generate_with_tools(prompt, trace=self._v)
-        self.storage.save_generation_llm_io(
-            generation=generation,
-            llm_name="researcher",
-            input_prompt=prompt,
-            output_text=suggestions_text,
-        )
-        self._v(f"Research response received ({len(suggestions_text)} chars)")
-        candidate_codes = self._parse_candidate_payload(suggestions_text, target_names)
+
+        messages = [{"role": "user", "content": prompt}]
+        candidate_codes: list[str] | None = None
+        max_parse_attempts = 3
+        for attempt in range(1, max_parse_attempts + 1):
+            messages = self.researcher.generate_with_tools(messages)
+            suggestions_text = str(messages[-1].get("content", "") or "")
+            self._v(
+                f"Research response received ({len(suggestions_text)} chars) on attempt {attempt}/{max_parse_attempts}"
+            )
+            try:
+                candidate_codes = self._parse_candidate_payload(
+                    suggestions_text, target_names
+                )
+                break
+            except ValueError as exc:
+                if attempt >= max_parse_attempts:
+                    self.storage.save_researcher_messages_markdown(
+                        generation=generation,
+                        messages=messages,
+                    )
+                    raise ValueError(
+                        "Could not parse candidate payload after "
+                        f"{max_parse_attempts} attempts: {exc}"
+                    ) from exc
+                reminder = self._render_candidate_output_reminder(
+                    target_names=target_names,
+                    attempt=attempt,
+                    max_attempts=max_parse_attempts,
+                )
+                self._v(
+                    f"Candidate payload parse failed on attempt {attempt}; requesting strict reformat"
+                )
+                messages.append({"role": "user", "content": reminder})
+
+        if candidate_codes is None:
+            raise RuntimeError("Unexpected parse loop state: candidate_codes is None")
+
         self._v(f"Parsed {len(candidate_codes)} candidates")
 
         outcomes: list[TrialRecord] = []
@@ -205,14 +230,23 @@ class AutoParetoStudy:
                 outcomes.append(trial)
                 self._v(f"{name} failed: {trial.error_summary}")
 
-        self.storage.append_experiment_entry(
-            generation=generation,
-            input_trials=parents,
-            llm_suggestions=suggestions_text,
-            outcomes=outcomes,
+        outcomes_str = "\n".join([o.render(include_code=False) for o in outcomes])
+        summarizer_prompt = self.prompt_renderer.render(
+            "summarizer_prompt.j2",
+            outcome_str=outcomes_str,
         )
+        messages.append({"role": "user", "content": summarizer_prompt})
+        messages = self.researcher.generate_with_tools(messages=messages)
+        summary = messages[-1]["content"]
+
+        self.storage.save_researcher_messages_markdown(
+            generation=generation,
+            messages=messages,
+        )
+
+        self.storage.update_rolling_lessons(summary, generation)
+
         self._update_pareto_frontier(outcomes)
-        self._run_summarizer(generation, parents, outcomes, suggestions_text)
         self._v(f"Generation {generation} summarizer completed")
         return outcomes
 
@@ -235,7 +269,7 @@ class AutoParetoStudy:
                 error_summary=current.error_summary or "Unknown error",
                 failed_code=current_failed_code,
             )
-            fixed_text = self.research_llm.generate(prompt)
+            fixed_text = self.researcher.generate(prompt)
             fixed_code = self._extract_single_code_block_or_raw(fixed_text)
 
             retry_path = self.storage.save_candidate_code(
@@ -267,35 +301,6 @@ class AutoParetoStudy:
             )
 
         return None
-
-    def _run_summarizer(
-        self,
-        generation: int,
-        parents: list[TrialRecord],
-        outcomes: list[TrialRecord],
-        suggestions_text: str,
-    ) -> None:
-        parent_str = "\n".join([p.render() for p in parents])
-        outcomes_str = "\n".join([o.render() for o in outcomes])
-        frontier = self._global_pareto_frontier
-        prompt = self.prompt_renderer.render(
-            "summarizer_prompt.j2",
-            generation=generation,
-            parent_str=parent_str,
-            suggestions_text=suggestions_text,
-            outcome_str=outcomes_str,
-            metrics=self.settings.metrics,
-            pareto_frontier=self._render_frontier(frontier),
-        )
-        summary = self.summarizer_llm.summarize_generation_with_raw(prompt)
-        self.storage.save_generation_llm_io(
-            generation=generation,
-            llm_name="summarizer",
-            input_prompt=prompt,
-            output_text=summary,
-        )
-        self.storage.update_rolling_lessons(summary, generation)
-        self._v(f"Rolling lessons updated")
 
     def _select_parents(
         self, history: list[TrialRecord], generation: int
@@ -536,6 +541,26 @@ class AutoParetoStudy:
             return cleaned[: len(target_names)]
 
         raise ValueError("Could not parse candidate payload from research LLM output")
+
+    def _render_candidate_output_reminder(
+        self, target_names: list[str], attempt: int, max_attempts: int
+    ) -> str:
+        target_files = ", ".join(f"{name}.py" for name in target_names)
+        return (
+            f"Your previous response could not be parsed (attempt {attempt}/{max_attempts}).\n\n"
+            "Return ONLY candidate files in this exact order:\n"
+            f"{target_files}\n\n"
+            "Required format for each file:\n"
+            "### FILE: <name>.py\n"
+            "```python\n"
+            "<full file content>\n"
+            "```\n\n"
+            "Rules:\n"
+            "- Include all designated files exactly once\n"
+            "- Use the exact file names\n"
+            "- Do not omit or rename files\n"
+            "- Do not include prose after the final code block"
+        )
 
     def _parse_named_file_blocks(self, text: str) -> dict[str, str]:
         pattern = re.compile(

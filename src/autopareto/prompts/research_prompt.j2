@@ -2,7 +2,7 @@ You are a Research LLM .
 Generation: {{ generation }}
 
 Important constraints:
-- You may use tool calls (`web_search` and `webfetch`) to discover new research in market before producing candidates when it helps (This is HIGHLY ENGOURAGED).
+- You may use tool calls (`web_search` and `webfetch`) to discover new research in market before producing candidates when it helps.
 - In web_search use bing backend (duckduckgo is allowed as fallback)
 - If you want to read an arxiv paper use https://ar5iv.labs.arxiv.org/html/<arxiv_id> dont try to pull the pdfs
 - If you already have enough context, you can generate candidates directly without tool calls.
@@ -15,6 +15,7 @@ Important constraints:
 - Use exactly these designated file names and output order:
   {{ target_files_csv }}
 - Only return candidate model/loss code; the evaluator implementation is external and fixed.
+- Never do more than 5 tools calls ***
 
 Parents:
 {{ parent_snippets }}

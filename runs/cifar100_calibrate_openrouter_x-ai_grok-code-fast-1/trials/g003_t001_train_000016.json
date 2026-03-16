@@ -1,0 +1,21 @@
+{
+  "trial_id": "g003_t001_train_000016",
+  "generation": 3,
+  "candidate_name": "train_000016",
+  "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openrouter_x-ai_grok-code-fast-1/candidates/train_000016.py",
+  "parent_names": [
+    "train_000007",
+    "seed",
+    "train_000014"
+  ],
+  "status": "success",
+  "score": 0.1952,
+  "metric_values": {
+    "accuracy": 0.1952,
+    "cpu_inference_ms": 0.07269128124676172
+  },
+  "error_summary": null,
+  "retries": 0,
+  "created_at": "2026-03-16T04:14:21+00:00",
+  "completed_at": "2026-03-16T04:14:24+00:00"
+}

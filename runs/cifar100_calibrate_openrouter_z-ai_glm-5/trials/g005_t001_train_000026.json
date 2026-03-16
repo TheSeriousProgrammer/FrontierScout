@@ -1,0 +1,21 @@
+{
+  "trial_id": "g005_t001_train_000026",
+  "generation": 5,
+  "candidate_name": "train_000026",
+  "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openrouter_z-ai_glm-5/candidates/train_000026.py",
+  "parent_names": [
+    "train_000006",
+    "train_000011",
+    "train_000020"
+  ],
+  "status": "success",
+  "score": 0.3629,
+  "metric_values": {
+    "accuracy": 0.3629,
+    "cpu_inference_ms": 2.070975902343619
+  },
+  "error_summary": null,
+  "retries": 0,
+  "created_at": "2026-03-16T02:45:40+00:00",
+  "completed_at": "2026-03-16T02:46:02+00:00"
+}

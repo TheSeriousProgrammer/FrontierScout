@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 from autopareto.models import TrialRecord
 from autopareto.utils import (
@@ -158,6 +159,44 @@ class FileStorage:
             "",
         ]
         path.write_text("\n".join(content), encoding="utf-8")
+        return path
+
+    def save_researcher_messages_markdown(
+        self,
+        generation: int,
+        messages: list[dict[str, Any]],
+    ) -> Path:
+        path = self.llm_io_dir / f"researcher_{generation}.md"
+        lines: list[str] = [
+            f"# researcher generation {generation}",
+            "",
+        ]
+
+        for idx, message in enumerate(messages, start=1):
+            role = str(message.get("role", "unknown"))
+            content = str(message.get("content", "") or "")
+            lines.append(f"## {idx}. {role}")
+            lines.append("")
+            lines.append("```text")
+            lines.append(content)
+            lines.append("```")
+
+            tool_calls = message.get("tool_calls")
+            if tool_calls:
+                lines.append("")
+                lines.append("### tool_calls")
+                lines.append("```json")
+                lines.append(json.dumps(tool_calls, indent=2, ensure_ascii=True))
+                lines.append("```")
+
+            tool_name = message.get("name")
+            if tool_name:
+                lines.append("")
+                lines.append(f"- tool_name: `{tool_name}`")
+
+            lines.append("")
+
+        path.write_text("\n".join(lines), encoding="utf-8")
         return path
 
     def save_pareto_frontier(self, trials: list[TrialRecord]) -> Path:

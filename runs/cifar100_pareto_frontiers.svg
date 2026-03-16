@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860">
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<text x="90" y="28" font-family="monospace" font-size="20" fill="#0f172a">CIFAR100 Pareto Frontiers by Model</text>
+<text x="90" y="50" font-family="monospace" font-size="12" fill="#334155">x = cpu_inference_ms (lower is better), y = accuracy (higher is better)</text>
+<line x1="90.00" y1="40" x2="90.00" y2="770" stroke="#e2e8f0" stroke-width="1"/>
+<text x="90.00" y="792" text-anchor="middle" font-family="monospace" font-size="11" fill="#475569">0.0000</text>
+<line x1="264.00" y1="40" x2="264.00" y2="770" stroke="#e2e8f0" stroke-width="1"/>
+<text x="264.00" y="792" text-anchor="middle" font-family="monospace" font-size="11" fill="#475569">0.5279</text>
+<line x1="438.00" y1="40" x2="438.00" y2="770" stroke="#e2e8f0" stroke-width="1"/>
+<text x="438.00" y="792" text-anchor="middle" font-family="monospace" font-size="11" fill="#475569">1.0558</text>
+<line x1="612.00" y1="40" x2="612.00" y2="770" stroke="#e2e8f0" stroke-width="1"/>
+<text x="612.00" y="792" text-anchor="middle" font-family="monospace" font-size="11" fill="#475569">1.5838</text>
+<line x1="786.00" y1="40" x2="786.00" y2="770" stroke="#e2e8f0" stroke-width="1"/>
+<text x="786.00" y="792" text-anchor="middle" font-family="monospace" font-size="11" fill="#475569">2.1117</text>
+<line x1="960.00" y1="40" x2="960.00" y2="770" stroke="#e2e8f0" stroke-width="1"/>
+<text x="960.00" y="792" text-anchor="middle" font-family="monospace" font-size="11" fill="#475569">2.6396</text>
+<line x1="90" y1="770.00" x2="960" y2="770.00" stroke="#e2e8f0" stroke-width="1"/>
+<text x="80" y="774.00" text-anchor="end" font-family="monospace" font-size="11" fill="#475569">0.0641</text>
+<line x1="90" y1="624.00" x2="960" y2="624.00" stroke="#e2e8f0" stroke-width="1"/>
+<text x="80" y="628.00" text-anchor="end" font-family="monospace" font-size="11" fill="#475569">0.1328</text>
+<line x1="90" y1="478.00" x2="960" y2="478.00" stroke="#e2e8f0" stroke-width="1"/>
+<text x="80" y="482.00" text-anchor="end" font-family="monospace" font-size="11" fill="#475569">0.2015</text>
+<line x1="90" y1="332.00" x2="960" y2="332.00" stroke="#e2e8f0" stroke-width="1"/>
+<text x="80" y="336.00" text-anchor="end" font-family="monospace" font-size="11" fill="#475569">0.2702</text>
+<line x1="90" y1="186.00" x2="960" y2="186.00" stroke="#e2e8f0" stroke-width="1"/>
+<text x="80" y="190.00" text-anchor="end" font-family="monospace" font-size="11" fill="#475569">0.3389</text>
+<line x1="90" y1="40.00" x2="960" y2="40.00" stroke="#e2e8f0" stroke-width="1"/>
+<text x="80" y="44.00" text-anchor="end" font-family="monospace" font-size="11" fill="#475569">0.4076</text>
+<rect x="90" y="40" width="870" height="730" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+<polyline points="95.86,495.86 102.78,491.39 104.64,437.62 105.72,400.86 106.01,392.99 107.80,383.43 107.85,357.50 110.08,347.72 219.64,343.90" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="95.86" cy="495.86" r="3.8" fill="#0f766e"/>
+<circle cx="102.78" cy="491.39" r="3.8" fill="#0f766e"/>
+<circle cx="104.64" cy="437.62" r="3.8" fill="#0f766e"/>
+<circle cx="105.72" cy="400.86" r="3.8" fill="#0f766e"/>
+<circle cx="106.01" cy="392.99" r="3.8" fill="#0f766e"/>
+<circle cx="107.80" cy="383.43" r="3.8" fill="#0f766e"/>
+<circle cx="107.85" cy="357.50" r="3.8" fill="#0f766e"/>
+<circle cx="110.08" cy="347.72" r="3.8" fill="#0f766e"/>
+<circle cx="219.64" cy="343.90" r="3.8" fill="#0f766e"/>
+<line x1="980" y1="95" x2="1010" y2="95" stroke="#0f766e" stroke-width="3"/>
+<text x="1018" y="99" font-family="monospace" font-size="12" fill="#0f172a">openai/gpt-5.1-codex-max</text>
+<polyline points="94.87,676.09 103.67,505.00 107.20,464.62 110.05,448.25 110.48,442.94 111.55,432.74 112.87,357.07 119.03,347.30 122.54,325.62 126.90,304.58" fill="none" stroke="#b45309" stroke-width="2.2"/>
+<circle cx="94.87" cy="676.09" r="3.8" fill="#b45309"/>
+<circle cx="103.67" cy="505.00" r="3.8" fill="#b45309"/>
+<circle cx="107.20" cy="464.62" r="3.8" fill="#b45309"/>
+<circle cx="110.05" cy="448.25" r="3.8" fill="#b45309"/>
+<circle cx="110.48" cy="442.94" r="3.8" fill="#b45309"/>
+<circle cx="111.55" cy="432.74" r="3.8" fill="#b45309"/>
+<circle cx="112.87" cy="357.07" r="3.8" fill="#b45309"/>
+<circle cx="119.03" cy="347.30" r="3.8" fill="#b45309"/>
+<circle cx="122.54" cy="325.62" r="3.8" fill="#b45309"/>
+<circle cx="126.90" cy="304.58" r="3.8" fill="#b45309"/>
+<line x1="980" y1="119" x2="1010" y2="119" stroke="#b45309" stroke-width="3"/>
+<text x="1018" y="123" font-family="monospace" font-size="12" fill="#0f172a">openai/gpt-5.3-codex</text>
+<polyline points="92.38,710.30 97.40,606.38 99.84,332.21 102.38,331.57 104.03,305.85 105.27,300.75 106.36,285.66 107.99,263.35" fill="none" stroke="#0369a1" stroke-width="2.2"/>
+<circle cx="92.38" cy="710.30" r="3.8" fill="#0369a1"/>
+<circle cx="97.40" cy="606.38" r="3.8" fill="#0369a1"/>
+<circle cx="99.84" cy="332.21" r="3.8" fill="#0369a1"/>
+<circle cx="102.38" cy="331.57" r="3.8" fill="#0369a1"/>
+<circle cx="104.03" cy="305.85" r="3.8" fill="#0369a1"/>
+<circle cx="105.27" cy="300.75" r="3.8" fill="#0369a1"/>
+<circle cx="106.36" cy="285.66" r="3.8" fill="#0369a1"/>
+<circle cx="107.99" cy="263.35" r="3.8" fill="#0369a1"/>
+<line x1="980" y1="143" x2="1010" y2="143" stroke="#0369a1" stroke-width="3"/>
+<text x="1018" y="147" font-family="monospace" font-size="12" fill="#0f172a">openrouter/anthropic/claude-opus-4.5</text>
+<polyline points="106.20,317.54 107.90,228.49 119.47,201.07 129.47,194.27 134.35,186.41 135.03,163.88" fill="none" stroke="#a21caf" stroke-width="2.2"/>
+<circle cx="106.20" cy="317.54" r="3.8" fill="#a21caf"/>
+<circle cx="107.90" cy="228.49" r="3.8" fill="#a21caf"/>
+<circle cx="119.47" cy="201.07" r="3.8" fill="#a21caf"/>
+<circle cx="129.47" cy="194.27" r="3.8" fill="#a21caf"/>
+<circle cx="134.35" cy="186.41" r="3.8" fill="#a21caf"/>
+<circle cx="135.03" cy="163.88" r="3.8" fill="#a21caf"/>
+<line x1="980" y1="167" x2="1010" y2="167" stroke="#a21caf" stroke-width="3"/>
+<text x="1018" y="171" font-family="monospace" font-size="12" fill="#0f172a">openrouter/anthropic/claude-opus-4.6</text>
+<polyline points="92.16,463.55 92.51,378.54 93.56,373.86 98.86,349.00 100.52,331.78 102.86,331.36 105.15,285.88" fill="none" stroke="#be123c" stroke-width="2.2"/>
+<circle cx="92.16" cy="463.55" r="3.8" fill="#be123c"/>
+<circle cx="92.51" cy="378.54" r="3.8" fill="#be123c"/>
+<circle cx="93.56" cy="373.86" r="3.8" fill="#be123c"/>
+<circle cx="98.86" cy="349.00" r="3.8" fill="#be123c"/>
+<circle cx="100.52" cy="331.78" r="3.8" fill="#be123c"/>
+<circle cx="102.86" cy="331.36" r="3.8" fill="#be123c"/>
+<circle cx="105.15" cy="285.88" r="3.8" fill="#be123c"/>
+<line x1="980" y1="191" x2="1010" y2="191" stroke="#be123c" stroke-width="3"/>
+<text x="1018" y="195" font-family="monospace" font-size="12" fill="#0f172a">openrouter/google/gemini-3.1-pro-preview</text>
+<polyline points="105.15,719.66 107.45,660.15 110.12,545.59 111.58,525.61 112.32,498.62 113.00,492.46 113.60,482.68 114.45,466.74 118.48,449.53 124.06,448.68 128.04,446.55 135.90,354.52" fill="none" stroke="#15803d" stroke-width="2.2"/>
+<circle cx="105.15" cy="719.66" r="3.8" fill="#15803d"/>
+<circle cx="107.45" cy="660.15" r="3.8" fill="#15803d"/>
+<circle cx="110.12" cy="545.59" r="3.8" fill="#15803d"/>
+<circle cx="111.58" cy="525.61" r="3.8" fill="#15803d"/>
+<circle cx="112.32" cy="498.62" r="3.8" fill="#15803d"/>
+<circle cx="113.00" cy="492.46" r="3.8" fill="#15803d"/>
+<circle cx="113.60" cy="482.68" r="3.8" fill="#15803d"/>
+<circle cx="114.45" cy="466.74" r="3.8" fill="#15803d"/>
+<circle cx="118.48" cy="449.53" r="3.8" fill="#15803d"/>
+<circle cx="124.06" cy="448.68" r="3.8" fill="#15803d"/>
+<circle cx="128.04" cy="446.55" r="3.8" fill="#15803d"/>
+<circle cx="135.90" cy="354.52" r="3.8" fill="#15803d"/>
+<line x1="980" y1="215" x2="1010" y2="215" stroke="#15803d" stroke-width="3"/>
+<text x="1018" y="219" font-family="monospace" font-size="12" fill="#0f172a">openrouter/x-ai/grok-code-fast-1</text>
+<polyline points="101.30,631.67 108.64,554.73 114.82,548.78 134.23,424.23 234.88,337.73 247.21,287.79 456.91,219.99 457.43,195.12 565.51,144.12 573.13,138.80 626.66,106.07 895.72,90.34" fill="none" stroke="#7c3aed" stroke-width="2.2"/>
+<circle cx="101.30" cy="631.67" r="3.8" fill="#7c3aed"/>
+<circle cx="108.64" cy="554.73" r="3.8" fill="#7c3aed"/>
+<circle cx="114.82" cy="548.78" r="3.8" fill="#7c3aed"/>
+<circle cx="134.23" cy="424.23" r="3.8" fill="#7c3aed"/>
+<circle cx="234.88" cy="337.73" r="3.8" fill="#7c3aed"/>
+<circle cx="247.21" cy="287.79" r="3.8" fill="#7c3aed"/>
+<circle cx="456.91" cy="219.99" r="3.8" fill="#7c3aed"/>
+<circle cx="457.43" cy="195.12" r="3.8" fill="#7c3aed"/>
+<circle cx="565.51" cy="144.12" r="3.8" fill="#7c3aed"/>
+<circle cx="573.13" cy="138.80" r="3.8" fill="#7c3aed"/>
+<circle cx="626.66" cy="106.07" r="3.8" fill="#7c3aed"/>
+<circle cx="895.72" cy="90.34" r="3.8" fill="#7c3aed"/>
+<line x1="980" y1="239" x2="1010" y2="239" stroke="#7c3aed" stroke-width="3"/>
+<text x="1018" y="243" font-family="monospace" font-size="12" fill="#0f172a">openrouter/z-ai/glm-5</text>
+<line x1="101.81" y1="626.94" x2="113.81" y2="638.94" stroke="#111827" stroke-width="2"/>
+<line x1="101.81" y1="638.94" x2="113.81" y2="626.94" stroke="#111827" stroke-width="2"/>
+<circle cx="107.81" cy="632.94" r="8" fill="none" stroke="#111827" stroke-width="1.5"/>
+<circle cx="995" cy="263" r="6" fill="none" stroke="#111827" stroke-width="1.5"/>
+<line x1="990" y1="258" x2="1000" y2="268" stroke="#111827" stroke-width="1.7"/>
+<line x1="990" y1="268" x2="1000" y2="258" stroke="#111827" stroke-width="1.7"/>
+<text x="1018" y="267" font-family="monospace" font-size="12" fill="#0f172a">seed (single shared reference)</text>
+</svg>

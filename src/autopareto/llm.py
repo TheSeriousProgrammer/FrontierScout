@@ -70,7 +70,7 @@ def _safe_json_loads(raw: str) -> dict[str, Any]:
     return {}
 
 
-class ResearchLLM:
+class ResearcherAgent:
     def __init__(self, model: str, api_base: str, api_key: str | None) -> None:
         self.model = model
         self.api_base = api_base
@@ -89,19 +89,10 @@ class ResearchLLM:
 
     def generate_with_tools(
         self,
-        prompt: str,
+        messages: list[dict[str, Any]],
         trace: Callable[[str], None] | None = None,
-    ) -> str:
-        messages: list[dict[str, Any]] = [
-            {
-                "role": "system",
-                "content": (
-                    "You are an agentic ML research assistant. "
-                    f"You may use the provided search tools for web research before generating final candidate files when useful. Keep tool usage efficient; the loop is limited to {self.max_tool_rounds} rounds."
-                ),
-            },
-            {"role": "user", "content": prompt},
-        ]
+    ) -> list[dict[str, Any]]:
+
         tools: list[dict[str, Any]] = [
             {
                 "type": "function",
@@ -160,16 +151,17 @@ class ResearchLLM:
             msg = cast(Any, resp).choices[0].message
             tool_calls = list(getattr(msg, "tool_calls", []) or [])
 
+            messages.append(
+                {
+                    "role": "assistant",
+                    "content": str(getattr(msg, "content", "") or ""),
+                    "tool_calls": [tc.model_dump() for tc in tool_calls] if len(tool_calls)>0 else None,
+                }
+            )
+
             if tool_calls:
                 if trace:
                     trace(f"Researcher requested {len(tool_calls)} tool call(s)")
-                messages.append(
-                    {
-                        "role": "assistant",
-                        "content": str(getattr(msg, "content", "") or ""),
-                        "tool_calls": [tc.model_dump() for tc in tool_calls],
-                    }
-                )
                 for tool_call in tool_calls:
                     name = str(tool_call.function.name)
                     args = _safe_json_loads(str(tool_call.function.arguments or "{}"))
@@ -202,9 +194,8 @@ class ResearchLLM:
                         }
                     )
                 continue
-
-            content = str(getattr(msg, "content", "") or "")
-            return content
+            if len(tool_calls)==0 :
+                return messages
 
         raise RuntimeError(
             "Research LLM exceeded tool loop rounds without final output"

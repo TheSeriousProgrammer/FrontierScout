@@ -1,0 +1,21 @@
+{
+  "trial_id": "g007_t004_train_000039",
+  "generation": 7,
+  "candidate_name": "train_000039",
+  "candidate_file": "/home/captain-america/Programming/GenerativeAutoParetoResearch/runs/cifar100_calibrate_openrouter_google_gemini-3.1-pro-preview/candidates/train_000039.py",
+  "parent_names": [
+    "train_000028",
+    "train_000034",
+    "train_000030"
+  ],
+  "status": "success",
+  "score": 0.2703,
+  "metric_values": {
+    "accuracy": 0.2703,
+    "cpu_inference_ms": 0.031905488281580574
+  },
+  "error_summary": null,
+  "retries": 0,
+  "created_at": "2026-03-16T03:37:26+00:00",
+  "completed_at": "2026-03-16T03:37:30+00:00"
+}
