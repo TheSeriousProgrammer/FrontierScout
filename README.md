@@ -95,6 +95,7 @@ print([t.candidate_name for t in frontier])
 - Multi-agent research (dedicated agents per exploration dimension).
 - Better documentation
 - Soon will publish the same as a pypi repo !! (Requires a bit more testing)
+- Add multi file model code editing capabilities
 ## License
 
 AGPL-3.0-only. See `LICENSE`.
